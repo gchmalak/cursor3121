@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pricing Card</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <section
+        class="card"
+        aria-labelledby="plan-title"
+        aria-describedby="plan-price"
+      >
+        <div class="card-header">
+          <div class="card-top">
+            <h2 class="card-title" id="plan-title">Basic Plan</h2>
+
+            <div class="card-actions" aria-label="Display options">
+              <button
+                class="icon-btn"
+                type="button"
+                data-theme-toggle
+                aria-pressed="false"
+              >
+                <span aria-hidden="true">☾</span>
+                <span class="sr-only">Toggle dark mode</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="card-price" id="plan-price" aria-live="polite">
+            <span class="sr-only">Price: </span>
+            <span data-price-amount>$9.99</span>
+            <span class="card-price-unit">
+              <span aria-hidden="true">/</span
+              ><span data-price-unit>month</span>
+            </span>
+          </p>
+
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button
+              class="seg-btn is-active"
+              type="button"
+              data-billing="monthly"
+            >
+              Monthly
+            </button>
+            <button class="seg-btn" type="button" data-billing="yearly">
+              Yearly <span class="seg-badge">Save 20%</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <h3 class="sr-only">Features</h3>
+          <ul class="card-features">
+            <li>
+              <span class="feat-icon" aria-hidden="true">✓</span>1 GB Storage
+            </li>
+            <li>
+              <span class="feat-icon" aria-hidden="true">✓</span>Basic Support
+            </li>
+            <li>
+              <span class="feat-icon" aria-hidden="true">✓</span>All Core
+              Features
+            </li>
+          </ul>
+
+          <button
+            class="btn"
+            type="button"
+            aria-label="Start trial for Basic Plan"
+          >
+            Start Trial
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
