@@ -1,14 +1,29 @@
+/*
+  =========================
+  Theme + styling overview
+  =========================
+  - Default theme: warm "crème" light theme using CSS variables (see :root below).
+  - Optional dark theme: enabled by script.js setting body[data-theme="dark"].
+  - Card hover/tilt: JavaScript updates CSS variables (--rx/--ry/--ty) and toggles .is-hover.
+  - Accessibility: .sr-only provides visually-hidden text for screen readers.
+*/
+
 /* Creme light theme (default) */
 :root {
+  /* Backgrounds / surfaces */
   --bg: #fbf3e6;
   --bg-2: #f7ead7;
   --surface: #fffaf1;
+  /* Borders */
   --border: #eadcc7;
   --muted-border: #efe5d6;
+  /* Text */
   --text: #2b2118;
   --muted: #6f5b4b;
+  /* Accents */
   --accent: #b45309; /* warm amber */
   --accent-2: #c2410c; /* burnt orange */
+  /* Semantic color */
   --success: #0f766e; /* muted teal */
 }
 
@@ -16,6 +31,7 @@ body {
   margin: 0;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color: var(--text);
+  /* Soft gradients to make the page feel less "flat" while staying light/creme. */
   background: radial-gradient(900px 500px at 20% 0%, rgba(180, 83, 9, 0.16), transparent 55%),
     radial-gradient(800px 450px at 90% 20%, rgba(15, 118, 110, 0.12), transparent 52%),
     linear-gradient(180deg, var(--bg), var(--bg-2));
@@ -23,6 +39,7 @@ body {
 }
 
 body[data-theme="dark"] {
+  /* Dark theme: background switches to a deeper palette (card also adapts below). */
   background: radial-gradient(900px 500px at 20% 0%, rgba(37, 99, 235, 0.22), transparent 55%),
     radial-gradient(800px 450px at 90% 20%, rgba(16, 185, 129, 0.18), transparent 52%),
     #070a12;
@@ -33,6 +50,7 @@ main {
 }
 
 .sr-only {
+  /* Visually hidden but still accessible to screen readers. */
   position: absolute;
   width: 1px;
   height: 1px;
@@ -45,6 +63,7 @@ main {
 }
 
 .card {
+  /* Card shell. Hover tilt uses CSS variables updated by script.js. */
   width: min(100%, 420px);
   margin: 0 auto;
   background-color: var(--surface);
@@ -55,17 +74,20 @@ main {
   text-align: left;
   will-change: transform;
   transform-origin: center;
+  /* --ty = vertical offset; --rx/--ry = 3D tilt angles */
   transform: translateY(var(--ty, 0px)) perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
 }
 
 body[data-theme="dark"] .card {
+  /* Dark mode: more translucent surface + stronger shadow for depth. */
   background-color: rgba(17, 24, 39, 0.88);
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 14px 50px rgba(0, 0, 0, 0.45);
 }
 
 .card.is-hover {
+  /* Applied while pointer is over the card (script.js toggles this). */
   box-shadow: 0 16px 45px rgba(43, 33, 24, 0.16);
 }
 
@@ -96,6 +118,7 @@ body[data-theme="dark"] .card-header {
 }
 
 .icon-btn {
+  /* Small icon button used for the theme toggle. */
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -161,6 +184,7 @@ body[data-theme="dark"] .card-price-unit {
 }
 
 .billing-toggle {
+  /* Segmented control container for monthly/yearly pricing. */
   margin-top: 12px;
   display: inline-flex;
   border-radius: 12px;
@@ -176,6 +200,7 @@ body[data-theme="dark"] .billing-toggle {
 }
 
 .seg-btn {
+  /* Individual segment in the billing toggle. */
   appearance: none;
   border: none;
   background: transparent;
@@ -194,6 +219,7 @@ body[data-theme="dark"] .seg-btn {
 }
 
 .seg-btn.is-active {
+  /* Active segment styling (set by script.js). */
   background: rgba(255, 255, 255, 0.75);
   box-shadow: 0 1px 0 rgba(43, 33, 24, 0.06);
   border: 1px solid var(--border);
@@ -245,6 +271,7 @@ body[data-theme="dark"] .card-features li {
 }
 
 .feat-icon {
+  /* Decorative check icon for features. aria-hidden in HTML. */
   display: inline-flex;
   width: 18px;
   height: 18px;
@@ -269,6 +296,7 @@ body[data-theme="dark"] .feat-icon {
 }
 
 .btn {
+  /* Primary CTA button. Also used by script.js for ripple effect. */
   display: block;
   width: 100%;
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -300,6 +328,7 @@ body[data-theme="dark"] .feat-icon {
 }
 
 .toast {
+  /* Toast notification: created/updated by script.js, non-interactive (pointer-events: none). */
   position: fixed;
   left: 50%;
   bottom: 18px;

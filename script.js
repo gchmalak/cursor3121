@@ -1,11 +1,15 @@
+// Respect user OS/browser preference to reduce animation.
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
 ).matches;
 
+// Small helper: constrain a value into [min, max] to keep tilt subtle and stable.
 function clamp(n, min, max) {
   return Math.min(max, Math.max(min, n));
 }
 
+// localStorage helpers:
+// - wrapped in try/catch so the page still works if storage is blocked (privacy mode).
 function getStored(key) {
   try {
     return localStorage.getItem(key);
@@ -22,6 +26,9 @@ function setStored(key, value) {
   }
 }
 
+// Toast UI:
+// - lightweight, non-blocking feedback (status role so SR users hear it)
+// - reused if it already exists to avoid DOM clutter
 function showToast(message) {
   const existing = document.querySelector(".toast");
   const toast = existing || document.createElement("div");
@@ -36,10 +43,15 @@ function showToast(message) {
   window.setTimeout(() => toast.classList.remove("is-visible"), 1800);
 }
 
+// Card motion:
+// - entrance animation (fade + slight rise)
+// - pointer tilt/glow (only on fine pointers with hover support)
+// Uses CSS variables defined in styles.css: --ty, --rx, --ry and toggles .is-hover.
 function addCardMotion() {
   const card = document.querySelector(".card");
   if (!card) return;
 
+  // Avoid running tilt on touch devices (prevents jumpy transforms while scrolling).
   const canTilt =
     !prefersReducedMotion &&
     window.matchMedia &&
@@ -64,15 +76,18 @@ function addCardMotion() {
     const px = (e.clientX - r.left) / r.width;
     const py = (e.clientY - r.top) / r.height;
 
+    // Tilt based on pointer position, clamped to avoid extreme angles.
     const tiltX = clamp((0.5 - py) * 10, -6, 6);
     const tiltY = clamp((px - 0.5) * 10, -6, 6);
 
+    // Write tilt values into CSS variables (CSS handles the animation).
     card.style.setProperty("--rx", `${tiltX}deg`);
     card.style.setProperty("--ry", `${tiltY}deg`);
     card.classList.add("is-hover");
   };
 
   const onLeave = () => {
+    // Smoothly return to neutral state.
     card.style.setProperty("--rx", "0deg");
     card.style.setProperty("--ry", "0deg");
     card.classList.remove("is-hover");
@@ -82,6 +97,10 @@ function addCardMotion() {
   card.addEventListener("pointerleave", onLeave);
 }
 
+// CTA micro-interaction:
+// - click ripple (purely visual)
+// - temporary disabled "Starting…" state to feel app-like
+// - toast to confirm action (demo)
 function addButtonMicroInteraction() {
   const btn = document.querySelector(".btn");
   if (!btn) return;
@@ -132,6 +151,10 @@ function addButtonMicroInteraction() {
   });
 }
 
+// Theme toggle:
+// - reads stored preference from localStorage (theme)
+// - falls back to OS preference (prefers-color-scheme)
+// - writes the chosen theme to body[data-theme] (CSS reacts to this)
 function addThemeToggle() {
   const btn = document.querySelector("[data-theme-toggle]");
   if (!btn) return;
@@ -142,6 +165,7 @@ function addThemeToggle() {
   const stored = getStored("theme");
   const initialTheme = stored || (prefersDark ? "dark" : "light");
 
+  // Apply theme and update button state/icon.
   const apply = (theme) => {
     document.body.dataset.theme = theme;
     btn.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
@@ -159,6 +183,10 @@ function addThemeToggle() {
   });
 }
 
+// Billing toggle:
+// - switches between monthly and yearly
+// - updates the DOM nodes marked with data-price-amount and data-price-unit
+// - keeps motion subtle and respects reduced motion
 function addBillingToggle() {
   const amountEl = document.querySelector("[data-price-amount]");
   const unitEl = document.querySelector("[data-price-unit]");
@@ -166,7 +194,8 @@ function addBillingToggle() {
   if (!amountEl || !unitEl || buttons.length === 0) return;
 
   const monthly = 9.99;
-  const yearly = Math.round(monthly * 12 * 0.8 * 100) / 100; // 20% off
+  // "Yearly" is 12 months with a 20% discount.
+  const yearly = Math.round(monthly * 12 * 0.8 * 100) / 100;
 
   const format = (n) => `$${n.toFixed(2)}`;
 
@@ -206,6 +235,7 @@ function addBillingToggle() {
   );
 }
 
+// Bootstrapping: attach all enhancements once the HTML is parsed (script is loaded with `defer`).
 addThemeToggle();
 addBillingToggle();
 addCardMotion();

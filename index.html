@@ -1,23 +1,43 @@
 <!doctype html>
 <html lang="en">
   <head>
+    <!--
+    Document metadata:
+    - charset + viewport for proper rendering on all devices
+    - styles.css contains all styling (light "crème" theme + optional dark theme)
+  -->
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pricing Card</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <!-- Main landmark for accessibility (screen readers/keyboard users). -->
     <main>
+      <!--
+      Pricing "card" component:
+      - aria-labelledby ties the region name to the plan title
+      - aria-describedby ties the region description to the live-updating price
+    -->
       <section
         class="card"
         aria-labelledby="plan-title"
         aria-describedby="plan-price"
       >
+        <!-- Card header: title, theme toggle, price, and billing control. -->
         <div class="card-header">
+          <!-- Top row: plan title + actions (theme toggle). -->
           <div class="card-top">
+            <!-- Component: plan title -->
             <h2 class="card-title" id="plan-title">Basic Plan</h2>
 
+            <!-- Component: header actions (currently only theme toggle). -->
             <div class="card-actions" aria-label="Display options">
+              <!--
+              Theme toggle button:
+              - data-theme-toggle is used by script.js to attach behavior
+              - aria-pressed communicates state to assistive tech
+            -->
               <button
                 class="icon-btn"
                 type="button"
@@ -30,6 +50,11 @@
             </div>
           </div>
 
+          <!--
+          Price component:
+          - aria-live="polite" announces changes when switching billing
+          - data-price-amount / data-price-unit are updated by script.js
+        -->
           <p class="card-price" id="plan-price" aria-live="polite">
             <span class="sr-only">Price: </span>
             <span data-price-amount>$9.99</span>
@@ -39,6 +64,11 @@
             </span>
           </p>
 
+          <!--
+          Billing toggle (segmented control):
+          - role="group" provides a label for the related buttons
+          - data-billing values drive pricing logic in script.js
+        -->
           <div class="billing-toggle" role="group" aria-label="Billing period">
             <button
               class="seg-btn is-active"
@@ -53,8 +83,12 @@
           </div>
         </div>
 
+        <!-- Card body: features list + primary CTA. -->
         <div class="card-body">
+          <!-- Screen-reader heading so the list has a label without adding visual clutter. -->
           <h3 class="sr-only">Features</h3>
+
+          <!-- Component: features list (visual check icon is aria-hidden). -->
           <ul class="card-features">
             <li>
               <span class="feat-icon" aria-hidden="true">✓</span>1 GB Storage
@@ -68,6 +102,7 @@
             </li>
           </ul>
 
+          <!-- Primary call-to-action button (kept a real <button> for accessibility). -->
           <button
             class="btn"
             type="button"
@@ -79,6 +114,11 @@
       </section>
     </main>
 
+    <!--
+    script.js enhances the UI (no framework):
+    - theme toggle, billing toggle, toasts
+    - card hover tilt/glow + button ripple micro-interaction
+  -->
     <script src="script.js" defer></script>
   </body>
 </html>
